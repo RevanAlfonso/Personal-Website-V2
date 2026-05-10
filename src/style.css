@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0B0C10;
+  --color-secondary: #1F2833;
+  --color-accent-1: #45A29E;
+  --color-accent-2: #66FCF1;
+  --color-dark-blue: #0A1128;
+  --color-electric-blue: #00E5FF;
+  --color-neon-purple: #B200FF;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#03050B] text-white antialiased overflow-x-hidden;
+    /* Custom animated gradient background */
+    background: radial-gradient(circle at 15% 50%, rgba(102, 252, 241, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(69, 162, 158, 0.08), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(0, 229, 255, 0.05), transparent 40%),
+                #03050B;
+    background-size: 150% 150%;
+    animation: gradientMove 20s ease infinite alternate;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+  
+  .glass-gummy {
+    @apply bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-2xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.4),_0_8px_32px_0_rgba(0,0,0,0.3)] rounded-3xl;
+  }
+  
+  .glow-border {
+    @apply border border-transparent shadow-[0_0_15px_rgba(102,252,241,0.5)];
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(102, 252, 241, 0.6);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#66FCF1] to-[#00E5FF];
+  }
+  
+  .blob {
+    @apply absolute rounded-full mix-blend-screen filter blur-[100px] opacity-40;
+  }
+}
+
+/* Hide default cursor to use custom cursor */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  
+  a, button, [role="button"], input, textarea, select {
+    cursor: none;
+  }
+}
+
+/* Lenis smooth scrolling reset */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
