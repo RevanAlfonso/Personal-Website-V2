@@ -21,7 +21,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-32 relative px-4 md:px-12 max-w-6xl mx-auto overflow-hidden">
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#66FCF1]/10 rounded-t-[100%] blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[radial-gradient(ellipse_at_bottom,_rgba(102,252,241,0.15)_0%,_transparent_70%)] pointer-events-none"></div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 relative z-10">
         

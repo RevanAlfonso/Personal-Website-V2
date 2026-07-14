@@ -136,7 +136,7 @@ export default function Skills() {
       {/* Background orb */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full pointer-events-none"
-        style={{ background: 'rgba(178,0,255,0.07)', filter: 'blur(120px)' }}
+        style={{ background: 'radial-gradient(circle, rgba(178,0,255,0.07) 0%, transparent 70%)' }}
       />
 
       <div className="relative z-10">

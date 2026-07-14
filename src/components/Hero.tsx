@@ -5,34 +5,6 @@ import { ChevronDown } from 'lucide-react';
 export default function Hero() {
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Blobs */}
-      <motion.div
-        animate={{
-          scale: [1, 1.2, 1],
-          x: [0, 50, 0],
-          y: [0, -30, 0],
-        }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="blob bg-[#66FCF1] w-[300px] h-[300px] md:w-[500px] md:h-[500px] top-[10%] left-[10%]"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 1.5, 1],
-          x: [0, -60, 0],
-          y: [0, 50, 0],
-        }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="blob bg-[#00E5FF] w-[250px] h-[250px] md:w-[400px] md:h-[400px] bottom-[20%] right-[10%]"
-      />
-      <motion.div
-        animate={{
-          scale: [1, 1.3, 1],
-          x: [0, 30, 0],
-          y: [0, 40, 0],
-        }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className="blob bg-[#B200FF] w-[200px] h-[200px] md:w-[350px] md:h-[350px] top-[40%] left-[40%]"
-      />
 
       <div className="relative z-10 text-center px-4">
         <motion.div
@@ -60,8 +32,8 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          Developer & Tech Enthusiast <br className="hidden md:block"/>
-          Building <span className="text-white">Creative Digital Experiences</span>
+          Electrical Engineering Student & Tech Enthusiast <br className="hidden md:block"/>
+          Building <span className="text-white">Digital Experiences</span>
         </motion.p>
 
         <motion.div

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, BookOpen } from 'lucide-react';
+import { GraduationCap, BookOpen, Zap } from 'lucide-react';
 
 const educationData = [
 {
@@ -12,13 +12,22 @@ const educationData = [
     "Focused on software development, web technologies, UI/UX design, and basic IoT projects through academic and competition experiences.",
   icon: GraduationCap
 },
+{
+  id: 2,
+  school: "Universitas Negeri Padang",
+  degree: "Industrial Electrical Engineering (Teknik Elektro Industri)",
+  year: "2026 - Now",
+  details:
+    "Focusing on electrical engineering fundamentals and industrial automation systems.",
+  icon: BookOpen
+},
 ];
 
 export default function Education() {
   return (
     <section id="education" className="py-32 relative px-4 md:px-12 max-w-7xl mx-auto overflow-hidden">
       {/* Decorative Background Elements */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00E5FF]/5 rounded-full blur-[100px] pointer-events-none"></div>
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(0,229,255,0.05)_0%,_transparent_70%)] rounded-full pointer-events-none"></div>
 
       <motion.div
         initial={{ opacity: 0, y: 50 }}
@@ -44,7 +53,7 @@ export default function Education() {
             whileHover={{ y: -10 }}
             className="glass-gummy p-8 relative overflow-hidden group"
           >
-            <div className="absolute -right-10 -top-10 w-32 h-32 bg-gradient-to-br from-[#66FCF1]/20 to-transparent rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+            <div className="absolute -right-10 -top-10 w-32 h-32 bg-[radial-gradient(circle,_rgba(102,252,241,0.2)_0%,_transparent_70%)] rounded-full group-hover:scale-150 transition-transform duration-700"></div>
             
             <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-[#00E5FF] group-hover:scale-110 group-hover:bg-[#00E5FF]/10 transition-all duration-300">
               <edu.icon size={28} />

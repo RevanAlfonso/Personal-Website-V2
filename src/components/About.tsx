@@ -27,7 +27,7 @@ export default function About() {
       {/* Ambient orb */}
       <div
         className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%)', filter: 'blur(60px)' }}
+        style={{ background: 'radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%)' }}
       />
 
       {/* Heading */}
@@ -53,7 +53,7 @@ export default function About() {
           transition={{ duration: 0.8, type: 'spring' }}
           className="lg:col-span-5 relative"
         >
-          <div className="absolute inset-0 bg-[#00E5FF] rounded-3xl blur-[80px] opacity-20 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(0,229,255,0.2)_0%,_transparent_70%)] rounded-3xl pointer-events-none" />
 
           <div className="glass-gummy p-2 aspect-[4/5] relative z-10 overflow-hidden group rounded-3xl">
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-transparent z-10 opacity-80" />

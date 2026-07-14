@@ -63,16 +63,16 @@ export default function Experience() {
     offset: ["start end", "end start"]
   });
 
-  const lineHeight = useTransform(scrollYProgress, [0, 0.8], ["0%", "100%"]);
+  const lineHeight = useTransform(scrollYProgress, [0, 0.8], [0, 1]);
 
   return (
-    <section id="experience" className="py-32 relative px-4 md:px-12 max-w-5xl mx-auto" ref={containerRef}>
+    <section id="experience" className="py-16 md:py-24 relative px-4 md:px-12 max-w-5xl mx-auto" ref={containerRef}>
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
-        className="mb-24 text-center"
+        className="mb-12 md:mb-16 text-center"
       >
         <h2 className="text-4xl md:text-6xl font-bold font-display text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
           My Journey.
@@ -83,12 +83,12 @@ export default function Experience() {
         {/* Glowing Line */}
         <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-white/10 rounded-full -translate-x-1/2 overflow-hidden">
           <motion.div 
-            className="absolute top-0 left-0 right-0 bg-gradient-to-b from-[#00E5FF] via-[#66FCF1] to-[#B200FF] shadow-[0_0_15px_#00E5FF] rounded-full w-full origin-top"
-            style={{ height: lineHeight }}
+            className="absolute top-0 left-0 right-0 bottom-0 bg-gradient-to-b from-[#00E5FF] via-[#66FCF1] to-[#B200FF] shadow-[0_0_15px_#00E5FF] rounded-full w-full origin-top"
+            style={{ scaleY: lineHeight, willChange: 'transform' }}
           />
         </div>
 
-        <div className="flex flex-col gap-12 md:gap-24">
+        <div className="flex flex-col gap-8 md:gap-12">
           {experiences.map((exp, index) => {
             const isEven = index % 2 === 0;
             return (

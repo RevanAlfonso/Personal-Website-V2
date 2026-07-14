@@ -1,5 +1,5 @@
-import React, { useState, MouseEvent, useRef } from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ExternalLink, Code } from 'lucide-react';
 
 const projects = [
@@ -40,27 +40,33 @@ const projects = [
 
 const TiltCard = ({ project }: { project: any }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
+  
+  const x = useMotionValue(0.5);
+  const y = useMotionValue(0.5);
+  
+  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 30 });
+  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 30 });
+  
+  const rotateX = useTransform(mouseYSpring, [0, 1], [15, -15]);
+  const rotateY = useTransform(mouseXSpring, [0, 1], [-15, 15]);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
+    
     const width = rect.width;
     const height = rect.height;
+    
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
-
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-
-    setRotateX(yPct * -15);
-    setRotateY(xPct * 15);
+    
+    x.set(mouseX / width);
+    y.set(mouseY / height);
   };
 
   const handleMouseLeave = () => {
-    setRotateX(0);
-    setRotateY(0);
+    x.set(0.5);
+    y.set(0.5);
   };
 
   return (
@@ -76,8 +82,7 @@ const TiltCard = ({ project }: { project: any }) => {
       <motion.div
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        animate={{ rotateX, rotateY }}
-        transition={{ type: "spring", stiffness: 300, damping: 30 }}
+        style={{ rotateX, rotateY }}
         className="w-full h-full glass-gummy overflow-hidden relative min-h-[400px] flex flex-col"
       >
         {/* Glowing Border Hover Effect */}
